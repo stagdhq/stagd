@@ -51,6 +51,12 @@ const (
 	// AccountServiceRevokeOtherSessionsProcedure is the fully-qualified name of the AccountService's
 	// RevokeOtherSessions RPC.
 	AccountServiceRevokeOtherSessionsProcedure = "/stagd.api.v1.AccountService/RevokeOtherSessions"
+	// AccountServiceListConnectedAppsProcedure is the fully-qualified name of the AccountService's
+	// ListConnectedApps RPC.
+	AccountServiceListConnectedAppsProcedure = "/stagd.api.v1.AccountService/ListConnectedApps"
+	// AccountServiceRemoveConnectedAppProcedure is the fully-qualified name of the AccountService's
+	// RemoveConnectedApp RPC.
+	AccountServiceRemoveConnectedAppProcedure = "/stagd.api.v1.AccountService/RemoveConnectedApp"
 )
 
 // AccountServiceClient is a client for the stagd.api.v1.AccountService service.
@@ -69,6 +75,11 @@ type AccountServiceClient interface {
 	RevokeSession(context.Context, *connect.Request[v1.RevokeSessionRequest]) (*connect.Response[v1.RevokeSessionResponse], error)
 	// RevokeOtherSessions signs out every session of the caller's but this one.
 	RevokeOtherSessions(context.Context, *connect.Request[v1.RevokeOtherSessionsRequest]) (*connect.Response[v1.RevokeOtherSessionsResponse], error)
+	// ListConnectedApps lists the apps the caller has let act for them through
+	// MCP's sign-in, such as Claude: one entry per app and org.
+	ListConnectedApps(context.Context, *connect.Request[v1.ListConnectedAppsRequest]) (*connect.Response[v1.ListConnectedAppsResponse], error)
+	// RemoveConnectedApp takes an app's access away at once.
+	RemoveConnectedApp(context.Context, *connect.Request[v1.RemoveConnectedAppRequest]) (*connect.Response[v1.RemoveConnectedAppResponse], error)
 }
 
 // NewAccountServiceClient constructs a client for the stagd.api.v1.AccountService service. By
@@ -118,6 +129,18 @@ func NewAccountServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(accountServiceMethods.ByName("RevokeOtherSessions")),
 			connect.WithClientOptions(opts...),
 		),
+		listConnectedApps: connect.NewClient[v1.ListConnectedAppsRequest, v1.ListConnectedAppsResponse](
+			httpClient,
+			baseURL+AccountServiceListConnectedAppsProcedure,
+			connect.WithSchema(accountServiceMethods.ByName("ListConnectedApps")),
+			connect.WithClientOptions(opts...),
+		),
+		removeConnectedApp: connect.NewClient[v1.RemoveConnectedAppRequest, v1.RemoveConnectedAppResponse](
+			httpClient,
+			baseURL+AccountServiceRemoveConnectedAppProcedure,
+			connect.WithSchema(accountServiceMethods.ByName("RemoveConnectedApp")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -129,6 +152,8 @@ type accountServiceClient struct {
 	listSessions        *connect.Client[v1.ListSessionsRequest, v1.ListSessionsResponse]
 	revokeSession       *connect.Client[v1.RevokeSessionRequest, v1.RevokeSessionResponse]
 	revokeOtherSessions *connect.Client[v1.RevokeOtherSessionsRequest, v1.RevokeOtherSessionsResponse]
+	listConnectedApps   *connect.Client[v1.ListConnectedAppsRequest, v1.ListConnectedAppsResponse]
+	removeConnectedApp  *connect.Client[v1.RemoveConnectedAppRequest, v1.RemoveConnectedAppResponse]
 }
 
 // GetAccount calls stagd.api.v1.AccountService.GetAccount.
@@ -161,6 +186,16 @@ func (c *accountServiceClient) RevokeOtherSessions(ctx context.Context, req *con
 	return c.revokeOtherSessions.CallUnary(ctx, req)
 }
 
+// ListConnectedApps calls stagd.api.v1.AccountService.ListConnectedApps.
+func (c *accountServiceClient) ListConnectedApps(ctx context.Context, req *connect.Request[v1.ListConnectedAppsRequest]) (*connect.Response[v1.ListConnectedAppsResponse], error) {
+	return c.listConnectedApps.CallUnary(ctx, req)
+}
+
+// RemoveConnectedApp calls stagd.api.v1.AccountService.RemoveConnectedApp.
+func (c *accountServiceClient) RemoveConnectedApp(ctx context.Context, req *connect.Request[v1.RemoveConnectedAppRequest]) (*connect.Response[v1.RemoveConnectedAppResponse], error) {
+	return c.removeConnectedApp.CallUnary(ctx, req)
+}
+
 // AccountServiceHandler is an implementation of the stagd.api.v1.AccountService service.
 type AccountServiceHandler interface {
 	// GetAccount returns the caller's profile, the emails they may use, how
@@ -177,6 +212,11 @@ type AccountServiceHandler interface {
 	RevokeSession(context.Context, *connect.Request[v1.RevokeSessionRequest]) (*connect.Response[v1.RevokeSessionResponse], error)
 	// RevokeOtherSessions signs out every session of the caller's but this one.
 	RevokeOtherSessions(context.Context, *connect.Request[v1.RevokeOtherSessionsRequest]) (*connect.Response[v1.RevokeOtherSessionsResponse], error)
+	// ListConnectedApps lists the apps the caller has let act for them through
+	// MCP's sign-in, such as Claude: one entry per app and org.
+	ListConnectedApps(context.Context, *connect.Request[v1.ListConnectedAppsRequest]) (*connect.Response[v1.ListConnectedAppsResponse], error)
+	// RemoveConnectedApp takes an app's access away at once.
+	RemoveConnectedApp(context.Context, *connect.Request[v1.RemoveConnectedAppRequest]) (*connect.Response[v1.RemoveConnectedAppResponse], error)
 }
 
 // NewAccountServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -222,6 +262,18 @@ func NewAccountServiceHandler(svc AccountServiceHandler, opts ...connect.Handler
 		connect.WithSchema(accountServiceMethods.ByName("RevokeOtherSessions")),
 		connect.WithHandlerOptions(opts...),
 	)
+	accountServiceListConnectedAppsHandler := connect.NewUnaryHandler(
+		AccountServiceListConnectedAppsProcedure,
+		svc.ListConnectedApps,
+		connect.WithSchema(accountServiceMethods.ByName("ListConnectedApps")),
+		connect.WithHandlerOptions(opts...),
+	)
+	accountServiceRemoveConnectedAppHandler := connect.NewUnaryHandler(
+		AccountServiceRemoveConnectedAppProcedure,
+		svc.RemoveConnectedApp,
+		connect.WithSchema(accountServiceMethods.ByName("RemoveConnectedApp")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/stagd.api.v1.AccountService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AccountServiceGetAccountProcedure:
@@ -236,6 +288,10 @@ func NewAccountServiceHandler(svc AccountServiceHandler, opts ...connect.Handler
 			accountServiceRevokeSessionHandler.ServeHTTP(w, r)
 		case AccountServiceRevokeOtherSessionsProcedure:
 			accountServiceRevokeOtherSessionsHandler.ServeHTTP(w, r)
+		case AccountServiceListConnectedAppsProcedure:
+			accountServiceListConnectedAppsHandler.ServeHTTP(w, r)
+		case AccountServiceRemoveConnectedAppProcedure:
+			accountServiceRemoveConnectedAppHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -267,4 +323,12 @@ func (UnimplementedAccountServiceHandler) RevokeSession(context.Context, *connec
 
 func (UnimplementedAccountServiceHandler) RevokeOtherSessions(context.Context, *connect.Request[v1.RevokeOtherSessionsRequest]) (*connect.Response[v1.RevokeOtherSessionsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("stagd.api.v1.AccountService.RevokeOtherSessions is not implemented"))
+}
+
+func (UnimplementedAccountServiceHandler) ListConnectedApps(context.Context, *connect.Request[v1.ListConnectedAppsRequest]) (*connect.Response[v1.ListConnectedAppsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("stagd.api.v1.AccountService.ListConnectedApps is not implemented"))
+}
+
+func (UnimplementedAccountServiceHandler) RemoveConnectedApp(context.Context, *connect.Request[v1.RemoveConnectedAppRequest]) (*connect.Response[v1.RemoveConnectedAppResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("stagd.api.v1.AccountService.RemoveConnectedApp is not implemented"))
 }

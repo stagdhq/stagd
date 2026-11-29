@@ -834,6 +834,269 @@ func (x *RevokeOtherSessionsResponse) GetRevoked() int32 {
 	return 0
 }
 
+// ConnectedApp is an app the caller has allowed to act for them in one org.
+// It may start, wake and tear down previews and read what they show, and
+// nothing on secrets, settings, members, compute or billing.
+type ConnectedApp struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// What the app calls itself. Stagd doesn't check it.
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Where the app is sent back to after sign-in, e.g. "claude.ai": what tells
+	// apps apart that call themselves the same.
+	Host string `protobuf:"bytes,3,opt,name=host,proto3" json:"host,omitempty"`
+	// The org it acts in.
+	OrgSlug string `protobuf:"bytes,4,opt,name=org_slug,json=orgSlug,proto3" json:"org_slug,omitempty"`
+	OrgName string `protobuf:"bytes,5,opt,name=org_name,json=orgName,proto3" json:"org_name,omitempty"`
+	// When it was last allowed.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// When it last got a new access token: within an hour of its last use.
+	// Unset for an app that can't stay signed in.
+	LastUsedTime  *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=last_used_time,json=lastUsedTime,proto3" json:"last_used_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConnectedApp) Reset() {
+	*x = ConnectedApp{}
+	mi := &file_stagd_api_v1_account_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConnectedApp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConnectedApp) ProtoMessage() {}
+
+func (x *ConnectedApp) ProtoReflect() protoreflect.Message {
+	mi := &file_stagd_api_v1_account_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConnectedApp.ProtoReflect.Descriptor instead.
+func (*ConnectedApp) Descriptor() ([]byte, []int) {
+	return file_stagd_api_v1_account_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ConnectedApp) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ConnectedApp) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ConnectedApp) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *ConnectedApp) GetOrgSlug() string {
+	if x != nil {
+		return x.OrgSlug
+	}
+	return ""
+}
+
+func (x *ConnectedApp) GetOrgName() string {
+	if x != nil {
+		return x.OrgName
+	}
+	return ""
+}
+
+func (x *ConnectedApp) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *ConnectedApp) GetLastUsedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUsedTime
+	}
+	return nil
+}
+
+type ListConnectedAppsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListConnectedAppsRequest) Reset() {
+	*x = ListConnectedAppsRequest{}
+	mi := &file_stagd_api_v1_account_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListConnectedAppsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListConnectedAppsRequest) ProtoMessage() {}
+
+func (x *ListConnectedAppsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stagd_api_v1_account_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListConnectedAppsRequest.ProtoReflect.Descriptor instead.
+func (*ListConnectedAppsRequest) Descriptor() ([]byte, []int) {
+	return file_stagd_api_v1_account_proto_rawDescGZIP(), []int{16}
+}
+
+type ListConnectedAppsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Most recently allowed first.
+	Apps          []*ConnectedApp `protobuf:"bytes,1,rep,name=apps,proto3" json:"apps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListConnectedAppsResponse) Reset() {
+	*x = ListConnectedAppsResponse{}
+	mi := &file_stagd_api_v1_account_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListConnectedAppsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListConnectedAppsResponse) ProtoMessage() {}
+
+func (x *ListConnectedAppsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stagd_api_v1_account_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListConnectedAppsResponse.ProtoReflect.Descriptor instead.
+func (*ListConnectedAppsResponse) Descriptor() ([]byte, []int) {
+	return file_stagd_api_v1_account_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListConnectedAppsResponse) GetApps() []*ConnectedApp {
+	if x != nil {
+		return x.Apps
+	}
+	return nil
+}
+
+type RemoveConnectedAppRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveConnectedAppRequest) Reset() {
+	*x = RemoveConnectedAppRequest{}
+	mi := &file_stagd_api_v1_account_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveConnectedAppRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveConnectedAppRequest) ProtoMessage() {}
+
+func (x *RemoveConnectedAppRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_stagd_api_v1_account_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveConnectedAppRequest.ProtoReflect.Descriptor instead.
+func (*RemoveConnectedAppRequest) Descriptor() ([]byte, []int) {
+	return file_stagd_api_v1_account_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *RemoveConnectedAppRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type RemoveConnectedAppResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveConnectedAppResponse) Reset() {
+	*x = RemoveConnectedAppResponse{}
+	mi := &file_stagd_api_v1_account_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveConnectedAppResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveConnectedAppResponse) ProtoMessage() {}
+
+func (x *RemoveConnectedAppResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_stagd_api_v1_account_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveConnectedAppResponse.ProtoReflect.Descriptor instead.
+func (*RemoveConnectedAppResponse) Descriptor() ([]byte, []int) {
+	return file_stagd_api_v1_account_proto_rawDescGZIP(), []int{19}
+}
+
 var File_stagd_api_v1_account_proto protoreflect.FileDescriptor
 
 const file_stagd_api_v1_account_proto_rawDesc = "" +
@@ -884,11 +1147,26 @@ const file_stagd_api_v1_account_proto_rawDesc = "" +
 	"\x15RevokeSessionResponse\"\x1c\n" +
 	"\x1aRevokeOtherSessionsRequest\"7\n" +
 	"\x1bRevokeOtherSessionsResponse\x12\x18\n" +
-	"\arevoked\x18\x01 \x01(\x05R\arevoked*W\n" +
+	"\arevoked\x18\x01 \x01(\x05R\arevoked\"\xfb\x01\n" +
+	"\fConnectedApp\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04host\x18\x03 \x01(\tR\x04host\x12\x19\n" +
+	"\borg_slug\x18\x04 \x01(\tR\aorgSlug\x12\x19\n" +
+	"\borg_name\x18\x05 \x01(\tR\aorgName\x12;\n" +
+	"\vcreate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\x12@\n" +
+	"\x0elast_used_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\flastUsedTime\"\x1a\n" +
+	"\x18ListConnectedAppsRequest\"K\n" +
+	"\x19ListConnectedAppsResponse\x12.\n" +
+	"\x04apps\x18\x01 \x03(\v2\x1a.stagd.api.v1.ConnectedAppR\x04apps\"4\n" +
+	"\x19RemoveConnectedAppRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x1c\n" +
+	"\x1aRemoveConnectedAppResponse*W\n" +
 	"\vSessionKind\x12\x1c\n" +
 	"\x18SESSION_KIND_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10SESSION_KIND_WEB\x10\x01\x12\x14\n" +
-	"\x10SESSION_KIND_CLI\x10\x022\xb1\x05\n" +
+	"\x10SESSION_KIND_CLI\x10\x022\xa7\a\n" +
 	"\x0eAccountService\x12a\n" +
 	"\n" +
 	"GetAccount\x12\x1f.stagd.api.v1.GetAccountRequest\x1a .stagd.api.v1.GetAccountResponse\"\x10\x8a\xb5\x18\faccount:read\x12k\n" +
@@ -896,7 +1174,9 @@ const file_stagd_api_v1_account_proto_rawDesc = "" +
 	"\x11UpdatePreferences\x12&.stagd.api.v1.UpdatePreferencesRequest\x1a'.stagd.api.v1.UpdatePreferencesResponse\"\x11\x8a\xb5\x18\raccount:write\x12h\n" +
 	"\fListSessions\x12!.stagd.api.v1.ListSessionsRequest\x1a\".stagd.api.v1.ListSessionsResponse\"\x11\x8a\xb5\x18\rsessions:read\x12l\n" +
 	"\rRevokeSession\x12\".stagd.api.v1.RevokeSessionRequest\x1a#.stagd.api.v1.RevokeSessionResponse\"\x12\x8a\xb5\x18\x0esessions:write\x12~\n" +
-	"\x13RevokeOtherSessions\x12(.stagd.api.v1.RevokeOtherSessionsRequest\x1a).stagd.api.v1.RevokeOtherSessionsResponse\"\x12\x8a\xb5\x18\x0esessions:writeB\xac\x01\n" +
+	"\x13RevokeOtherSessions\x12(.stagd.api.v1.RevokeOtherSessionsRequest\x1a).stagd.api.v1.RevokeOtherSessionsResponse\"\x12\x8a\xb5\x18\x0esessions:write\x12w\n" +
+	"\x11ListConnectedApps\x12&.stagd.api.v1.ListConnectedAppsRequest\x1a'.stagd.api.v1.ListConnectedAppsResponse\"\x11\x8a\xb5\x18\rsessions:read\x12{\n" +
+	"\x12RemoveConnectedApp\x12'.stagd.api.v1.RemoveConnectedAppRequest\x1a(.stagd.api.v1.RemoveConnectedAppResponse\"\x12\x8a\xb5\x18\x0esessions:writeB\xac\x01\n" +
 	"\x10com.stagd.api.v1B\fAccountProtoP\x01Z8github.com/stagdhq/stagd/internal/gen/stagd/api/v1;apiv1\xa2\x02\x03SAX\xaa\x02\fStagd.Api.V1\xca\x02\fStagd\\Api\\V1\xe2\x02\x18Stagd\\Api\\V1\\GPBMetadata\xea\x02\x0eStagd::Api::V1b\x06proto3"
 
 var (
@@ -912,7 +1192,7 @@ func file_stagd_api_v1_account_proto_rawDescGZIP() []byte {
 }
 
 var file_stagd_api_v1_account_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_stagd_api_v1_account_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_stagd_api_v1_account_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_stagd_api_v1_account_proto_goTypes = []any{
 	(SessionKind)(0),                    // 0: stagd.api.v1.SessionKind
 	(*Account)(nil),                     // 1: stagd.api.v1.Account
@@ -930,40 +1210,52 @@ var file_stagd_api_v1_account_proto_goTypes = []any{
 	(*RevokeSessionResponse)(nil),       // 13: stagd.api.v1.RevokeSessionResponse
 	(*RevokeOtherSessionsRequest)(nil),  // 14: stagd.api.v1.RevokeOtherSessionsRequest
 	(*RevokeOtherSessionsResponse)(nil), // 15: stagd.api.v1.RevokeOtherSessionsResponse
-	(*User)(nil),                        // 16: stagd.api.v1.User
-	(*Preferences)(nil),                 // 17: stagd.api.v1.Preferences
-	(*timestamppb.Timestamp)(nil),       // 18: google.protobuf.Timestamp
+	(*ConnectedApp)(nil),                // 16: stagd.api.v1.ConnectedApp
+	(*ListConnectedAppsRequest)(nil),    // 17: stagd.api.v1.ListConnectedAppsRequest
+	(*ListConnectedAppsResponse)(nil),   // 18: stagd.api.v1.ListConnectedAppsResponse
+	(*RemoveConnectedAppRequest)(nil),   // 19: stagd.api.v1.RemoveConnectedAppRequest
+	(*RemoveConnectedAppResponse)(nil),  // 20: stagd.api.v1.RemoveConnectedAppResponse
+	(*User)(nil),                        // 21: stagd.api.v1.User
+	(*Preferences)(nil),                 // 22: stagd.api.v1.Preferences
+	(*timestamppb.Timestamp)(nil),       // 23: google.protobuf.Timestamp
 }
 var file_stagd_api_v1_account_proto_depIdxs = []int32{
-	16, // 0: stagd.api.v1.Account.user:type_name -> stagd.api.v1.User
+	21, // 0: stagd.api.v1.Account.user:type_name -> stagd.api.v1.User
 	2,  // 1: stagd.api.v1.Account.sign_in_methods:type_name -> stagd.api.v1.SignInMethod
-	17, // 2: stagd.api.v1.Account.preferences:type_name -> stagd.api.v1.Preferences
+	22, // 2: stagd.api.v1.Account.preferences:type_name -> stagd.api.v1.Preferences
 	1,  // 3: stagd.api.v1.GetAccountResponse.account:type_name -> stagd.api.v1.Account
 	1,  // 4: stagd.api.v1.UpdateProfileResponse.account:type_name -> stagd.api.v1.Account
-	17, // 5: stagd.api.v1.UpdatePreferencesRequest.preferences:type_name -> stagd.api.v1.Preferences
-	17, // 6: stagd.api.v1.UpdatePreferencesResponse.preferences:type_name -> stagd.api.v1.Preferences
+	22, // 5: stagd.api.v1.UpdatePreferencesRequest.preferences:type_name -> stagd.api.v1.Preferences
+	22, // 6: stagd.api.v1.UpdatePreferencesResponse.preferences:type_name -> stagd.api.v1.Preferences
 	0,  // 7: stagd.api.v1.Session.kind:type_name -> stagd.api.v1.SessionKind
-	18, // 8: stagd.api.v1.Session.create_time:type_name -> google.protobuf.Timestamp
-	18, // 9: stagd.api.v1.Session.last_seen_time:type_name -> google.protobuf.Timestamp
-	18, // 10: stagd.api.v1.Session.expire_time:type_name -> google.protobuf.Timestamp
+	23, // 8: stagd.api.v1.Session.create_time:type_name -> google.protobuf.Timestamp
+	23, // 9: stagd.api.v1.Session.last_seen_time:type_name -> google.protobuf.Timestamp
+	23, // 10: stagd.api.v1.Session.expire_time:type_name -> google.protobuf.Timestamp
 	9,  // 11: stagd.api.v1.ListSessionsResponse.sessions:type_name -> stagd.api.v1.Session
-	3,  // 12: stagd.api.v1.AccountService.GetAccount:input_type -> stagd.api.v1.GetAccountRequest
-	5,  // 13: stagd.api.v1.AccountService.UpdateProfile:input_type -> stagd.api.v1.UpdateProfileRequest
-	7,  // 14: stagd.api.v1.AccountService.UpdatePreferences:input_type -> stagd.api.v1.UpdatePreferencesRequest
-	10, // 15: stagd.api.v1.AccountService.ListSessions:input_type -> stagd.api.v1.ListSessionsRequest
-	12, // 16: stagd.api.v1.AccountService.RevokeSession:input_type -> stagd.api.v1.RevokeSessionRequest
-	14, // 17: stagd.api.v1.AccountService.RevokeOtherSessions:input_type -> stagd.api.v1.RevokeOtherSessionsRequest
-	4,  // 18: stagd.api.v1.AccountService.GetAccount:output_type -> stagd.api.v1.GetAccountResponse
-	6,  // 19: stagd.api.v1.AccountService.UpdateProfile:output_type -> stagd.api.v1.UpdateProfileResponse
-	8,  // 20: stagd.api.v1.AccountService.UpdatePreferences:output_type -> stagd.api.v1.UpdatePreferencesResponse
-	11, // 21: stagd.api.v1.AccountService.ListSessions:output_type -> stagd.api.v1.ListSessionsResponse
-	13, // 22: stagd.api.v1.AccountService.RevokeSession:output_type -> stagd.api.v1.RevokeSessionResponse
-	15, // 23: stagd.api.v1.AccountService.RevokeOtherSessions:output_type -> stagd.api.v1.RevokeOtherSessionsResponse
-	18, // [18:24] is the sub-list for method output_type
-	12, // [12:18] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	23, // 12: stagd.api.v1.ConnectedApp.create_time:type_name -> google.protobuf.Timestamp
+	23, // 13: stagd.api.v1.ConnectedApp.last_used_time:type_name -> google.protobuf.Timestamp
+	16, // 14: stagd.api.v1.ListConnectedAppsResponse.apps:type_name -> stagd.api.v1.ConnectedApp
+	3,  // 15: stagd.api.v1.AccountService.GetAccount:input_type -> stagd.api.v1.GetAccountRequest
+	5,  // 16: stagd.api.v1.AccountService.UpdateProfile:input_type -> stagd.api.v1.UpdateProfileRequest
+	7,  // 17: stagd.api.v1.AccountService.UpdatePreferences:input_type -> stagd.api.v1.UpdatePreferencesRequest
+	10, // 18: stagd.api.v1.AccountService.ListSessions:input_type -> stagd.api.v1.ListSessionsRequest
+	12, // 19: stagd.api.v1.AccountService.RevokeSession:input_type -> stagd.api.v1.RevokeSessionRequest
+	14, // 20: stagd.api.v1.AccountService.RevokeOtherSessions:input_type -> stagd.api.v1.RevokeOtherSessionsRequest
+	17, // 21: stagd.api.v1.AccountService.ListConnectedApps:input_type -> stagd.api.v1.ListConnectedAppsRequest
+	19, // 22: stagd.api.v1.AccountService.RemoveConnectedApp:input_type -> stagd.api.v1.RemoveConnectedAppRequest
+	4,  // 23: stagd.api.v1.AccountService.GetAccount:output_type -> stagd.api.v1.GetAccountResponse
+	6,  // 24: stagd.api.v1.AccountService.UpdateProfile:output_type -> stagd.api.v1.UpdateProfileResponse
+	8,  // 25: stagd.api.v1.AccountService.UpdatePreferences:output_type -> stagd.api.v1.UpdatePreferencesResponse
+	11, // 26: stagd.api.v1.AccountService.ListSessions:output_type -> stagd.api.v1.ListSessionsResponse
+	13, // 27: stagd.api.v1.AccountService.RevokeSession:output_type -> stagd.api.v1.RevokeSessionResponse
+	15, // 28: stagd.api.v1.AccountService.RevokeOtherSessions:output_type -> stagd.api.v1.RevokeOtherSessionsResponse
+	18, // 29: stagd.api.v1.AccountService.ListConnectedApps:output_type -> stagd.api.v1.ListConnectedAppsResponse
+	20, // 30: stagd.api.v1.AccountService.RemoveConnectedApp:output_type -> stagd.api.v1.RemoveConnectedAppResponse
+	23, // [23:31] is the sub-list for method output_type
+	15, // [15:23] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_stagd_api_v1_account_proto_init() }
@@ -979,7 +1271,7 @@ func file_stagd_api_v1_account_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_stagd_api_v1_account_proto_rawDesc), len(file_stagd_api_v1_account_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   15,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

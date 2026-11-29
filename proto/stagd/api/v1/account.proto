@@ -8,7 +8,8 @@ import "stagd/api/v1/model.proto";
 import "stagd/api/v1/options.proto";
 
 // AccountService is the signed-in person's own account: their profile, how
-// Stagd looks for them, and where they're signed in. It follows them across
+// Stagd looks for them, where they're signed in and which apps they've
+// connected. It follows them across
 // orgs, and anyone signed in may use it, viewers too.
 service AccountService {
   // GetAccount returns the caller's profile, the emails they may use, how
@@ -35,6 +36,15 @@ service AccountService {
   }
   // RevokeOtherSessions signs out every session of the caller's but this one.
   rpc RevokeOtherSessions(RevokeOtherSessionsRequest) returns (RevokeOtherSessionsResponse) {
+    option (stagd.api.v1.permission) = "sessions:write";
+  }
+  // ListConnectedApps lists the apps the caller has let act for them through
+  // MCP's sign-in, such as Claude: one entry per app and org.
+  rpc ListConnectedApps(ListConnectedAppsRequest) returns (ListConnectedAppsResponse) {
+    option (stagd.api.v1.permission) = "sessions:read";
+  }
+  // RemoveConnectedApp takes an app's access away at once.
+  rpc RemoveConnectedApp(RemoveConnectedAppRequest) returns (RemoveConnectedAppResponse) {
     option (stagd.api.v1.permission) = "sessions:write";
   }
 }
@@ -128,3 +138,36 @@ message RevokeOtherSessionsRequest {}
 message RevokeOtherSessionsResponse {
   int32 revoked = 1;
 }
+
+// ConnectedApp is an app the caller has allowed to act for them in one org.
+// It may start, wake and tear down previews and read what they show, and
+// nothing on secrets, settings, members, compute or billing.
+message ConnectedApp {
+  string id = 1;
+  // What the app calls itself. Stagd doesn't check it.
+  string name = 2;
+  // Where the app is sent back to after sign-in, e.g. "claude.ai": what tells
+  // apps apart that call themselves the same.
+  string host = 3;
+  // The org it acts in.
+  string org_slug = 4;
+  string org_name = 5;
+  // When it was last allowed.
+  google.protobuf.Timestamp create_time = 6;
+  // When it last got a new access token: within an hour of its last use.
+  // Unset for an app that can't stay signed in.
+  google.protobuf.Timestamp last_used_time = 7;
+}
+
+message ListConnectedAppsRequest {}
+
+message ListConnectedAppsResponse {
+  // Most recently allowed first.
+  repeated ConnectedApp apps = 1;
+}
+
+message RemoveConnectedAppRequest {
+  string id = 1 [(buf.validate.field).string.min_len = 1];
+}
+
+message RemoveConnectedAppResponse {}
