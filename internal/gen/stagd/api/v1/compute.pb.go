@@ -41,6 +41,10 @@ const (
 	ComputeProvider_COMPUTE_PROVIDER_UNIKRAFT ComputeProvider = 6
 	// A Docker host, through stagd relay.
 	ComputeProvider_COMPUTE_PROVIDER_DOCKER ComputeProvider = 7
+	// Stagd's own compute: a VM per preview on Stagd's account, metered. The
+	// org gives a region and a size, never credentials; offered only to some
+	// orgs for now.
+	ComputeProvider_COMPUTE_PROVIDER_STAGD ComputeProvider = 8
 )
 
 // Enum value maps for ComputeProvider.
@@ -54,6 +58,7 @@ var (
 		5: "COMPUTE_PROVIDER_KUBERNETES",
 		6: "COMPUTE_PROVIDER_UNIKRAFT",
 		7: "COMPUTE_PROVIDER_DOCKER",
+		8: "COMPUTE_PROVIDER_STAGD",
 	}
 	ComputeProvider_value = map[string]int32{
 		"COMPUTE_PROVIDER_UNSPECIFIED":          0,
@@ -64,6 +69,7 @@ var (
 		"COMPUTE_PROVIDER_KUBERNETES":           5,
 		"COMPUTE_PROVIDER_UNIKRAFT":             6,
 		"COMPUTE_PROVIDER_DOCKER":               7,
+		"COMPUTE_PROVIDER_STAGD":                8,
 	}
 )
 
@@ -2149,7 +2155,7 @@ const file_stagd_api_v1_compute_proto_rawDesc = "" +
 	"connection\x12/\n" +
 	"\x05facts\x18\x02 \x03(\v2\x19.stagd.api.v1.ComputeFactR\x05facts\x12#\n" +
 	"\rfacts_problem\x18\x03 \x01(\tR\ffactsProblem\x122\n" +
-	"\bactivity\x18\x04 \x03(\v2\x16.stagd.api.v1.ActivityR\bactivity*\x90\x02\n" +
+	"\bactivity\x18\x04 \x03(\v2\x16.stagd.api.v1.ActivityR\bactivity*\xac\x02\n" +
 	"\x0fComputeProvider\x12 \n" +
 	"\x1cCOMPUTE_PROVIDER_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15COMPUTE_PROVIDER_FAKE\x10\x01\x12\x1e\n" +
@@ -2158,7 +2164,8 @@ const file_stagd_api_v1_compute_proto_rawDesc = "" +
 	"%COMPUTE_PROVIDER_AZURE_CONTAINER_APPS\x10\x04\x12\x1f\n" +
 	"\x1bCOMPUTE_PROVIDER_KUBERNETES\x10\x05\x12\x1d\n" +
 	"\x19COMPUTE_PROVIDER_UNIKRAFT\x10\x06\x12\x1b\n" +
-	"\x17COMPUTE_PROVIDER_DOCKER\x10\a*\x91\x01\n" +
+	"\x17COMPUTE_PROVIDER_DOCKER\x10\a\x12\x1a\n" +
+	"\x16COMPUTE_PROVIDER_STAGD\x10\b*\x91\x01\n" +
 	"\x17ComputeConnectionStatus\x12)\n" +
 	"%COMPUTE_CONNECTION_STATUS_UNSPECIFIED\x10\x00\x12$\n" +
 	" COMPUTE_CONNECTION_STATUS_ACTIVE\x10\x01\x12%\n" +

@@ -90,6 +90,10 @@ enum ComputeProvider {
   COMPUTE_PROVIDER_UNIKRAFT = 6;
   // A Docker host, through stagd relay.
   COMPUTE_PROVIDER_DOCKER = 7;
+  // Stagd's own compute: a VM per preview on Stagd's account, metered. The
+  // org gives a region and a size, never credentials; offered only to some
+  // orgs for now.
+  COMPUTE_PROVIDER_STAGD = 8;
 }
 
 // ComputeCapabilities says what a provider can do. Stagd works around what it
